@@ -40,9 +40,20 @@ LICENSE files on 2026-12-17.
 - C and C++ dependencies (P3) need a C++ runtime decision (ADR-4R-006).
   OpenOrbis's `libc++` build would bring licence obligations of its own.
 
-## Tooling note
+## Lwoodz result
 
-`lwoodz` (`--init`, `--check`, `--audit`) exited 0 but produced no
-output and no files in this repository on 2026-12-17. So this review
-was done by hand, and the tool problem needs reporting upstream to
-lwoodz.
+`lwoodz --check` (2026-12-17): **PASS** for `MIT OR Apache-2.0`. It found
+41 dependencies, 0 incompatible and 0 dependency warnings. It raised two
+advisory warnings:
+
+- `LICENSE_MISMATCH`: Lwoodz's detection reads the `LICENSE` notice as
+  MIT. The notice states the dual licence and points to `LICENSE-MIT` and
+  `LICENSE-APACHE`.
+- `MISSING_SPDX_MANIFEST`: `lwoodz generate` has not been run, because
+  its `overwrite = true` setting would replace the licence files written
+  by hand.
+
+(Correction: an earlier version of this note said Lwoodz produced no
+output. That was wrong. It was invoked through `env -u …`, and on this
+machine `~/.local/bin/env` shadows `/usr/bin/env` and silently runs
+nothing. Lwoodz itself works.)
