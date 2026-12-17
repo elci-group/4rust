@@ -1,0 +1,8 @@
+/target
+*.log
+.env
+# Analysis and automation state written by uni / poka / kaptaind
+/.uni/
+/.kaptaind/
+/.lwoodz/
+/.traci/

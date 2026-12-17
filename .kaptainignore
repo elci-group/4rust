@@ -1,0 +1,12 @@
+.git
+.kaptaind
+.DS_Store
+*.swp
+*.swo
+target
+/target
+.uni/
+.lwoodz/
+.traci/
+*.log
+.env
