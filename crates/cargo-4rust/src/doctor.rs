@@ -29,6 +29,18 @@ pub fn run(home: &Path, format: Format, locked: bool) -> Result<ExitCode, Failur
     let mut checks = Vec::new();
     let mut tools = BTreeMap::new();
 
+    // Host platform (ADR-4R-012).
+    let host_ok = cfg!(all(target_os = "linux", target_arch = "x86_64"));
+    checks.push(Check {
+        name: "host",
+        ok: host_ok,
+        detail: format!(
+            "{}-{} (supported: x86_64-linux, ADR-4R-012)",
+            std::env::consts::ARCH,
+            std::env::consts::OS
+        ),
+    });
+
     // Nightly rustc selected by console/rust-toolchain.toml.
     let rustc = capture(
         Command::new("rustc")

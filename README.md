@@ -21,6 +21,7 @@ Nothing has been run on a PS4 yet.
 
 ## Build the P0 probe
 
+The host must be **x86-64 Linux**; no other host is supported (ADR-4R-012).
 You need nightly Rust with `rust-src`, clang, and the OpenOrbis v0.5.4
 release archive unpacked in `~/.cache/4rust/deps/` (or set `$FOURRUST_DEPS` or
 `$OO_PS4_TOOLCHAIN`). Third-party toolchains stay outside the repository.
@@ -48,6 +49,7 @@ prints `4rust:` lines to the kernel log.
 - `targets/`, `link/`: the target spec and linker script.
 - `docs/adr/`, `docs/evaluations/`: decisions and P0 evaluations.
 - `evidence/`: evidence records. `deliver/`: phase acceptance specs.
+- `scripts/uni.sh`: the scoped uni gate (`uni --skip edwardian --fail-under 80 .`).
 
 ## Legal
 

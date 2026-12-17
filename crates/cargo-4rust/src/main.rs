@@ -4,6 +4,10 @@
 //! 0 success, 1 a problem was found, 2 usage error, 3 environment or
 //! toolchain error, 4 internal error.
 
+// ADR-4R-012: x86-64 Linux is the only supported host.
+#[cfg(not(all(target_os = "linux", target_arch = "x86_64")))]
+compile_error!("cargo-4rust supports only x86-64 Linux hosts (ADR-4R-012)");
+
 mod build;
 mod doctor;
 mod env;

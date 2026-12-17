@@ -5,7 +5,7 @@
 | Field | Value |
 |---|---|
 | Directive | **ELCI-4RUST-001** |
-| Revision | 1.1 (2026-12-17) |
+| Revision | 1.2 (2026-12-17) |
 | Status | Technical Directive (normative). P0 is in progress: see `evidence/` and `deliver/phase-P0.deliver.toml`. |
 | Organisation | elci-group |
 | Implementation language | Rust (toolchain and host tools), with Rust running on the console |
@@ -21,6 +21,7 @@
 |---|---|---|
 | 1.0 | 2026-12-17 | First issue. |
 | 1.1 | 2026-12-17 | P0 findings. **§12.1–12.2 amended by ADR-4R-004:** 4rust never contains PKG keys, and the final PKG step calls a packager the operator provides (building a fake PKG needs Sony debug key material). The pure-Rust PKG backend preference is withdrawn; SFO and GP4 writers stay in scope. **§6.1:** the target-spec sketch is superseded by ADR-4R-001 and `targets/x86_64-sony-ps4.json` (`relro-level = "partial"` is required by `create-fself`; `os` stays `"ps4"` until ADR-4R-003, which now weighs OrbisFox's `os = "freebsd"` route). **§4.3:** the evaluations are in `docs/evaluations/`. They add the ps4-homebrew-dev SDK and OrbisFox (Rust `std` on PS4) as prior art. |
+| 1.2 | 2026-12-17 | **ADR-4R-012:** x86-64 Linux is the only supported host (§6.5, §17.1). The uni gate is `scripts/uni.sh` (`uni --skip edwardian --fail-under 80 .`) because Windows readiness does not apply. Only an ADR may add to the skip list (§16). |
 
 ---
 
@@ -435,6 +436,7 @@ Many crates build C code through `cc` or `cmake`. `cargo-4rust` MUST:
   needs nightly. Moving the pin is a versioned change in its own
   kaptaind-tracked commit. It MUST re-run P1–P3 conformance and the
   `std-patches/` series MUST rebase cleanly.
+- Host tools run only on x86-64 Linux (ADR-4R-012).
 - `4rust doctor` checks the clang version, `ld.lld`, the OpenOrbis
   toolchain version and hash, `rust-src` and the PkgTool runtime, and
   reports each one.
@@ -920,7 +922,7 @@ the same way every other project does.
 |---|---|---|
 | **kaptaind** | Semantic versioning, the commit cluster gate, and pushes to `github.com/elci-group/4rust` | Every commit. `kaptaind.toml` MUST set `push.enabled`, `capabilities.network_push`, `push.safety.protect_branches = []` and a low `version_thresholds.patch`, otherwise pushes never happen. The user creates the GitHub repo. |
 | **Scrawny / Hybreed / Emulsify** | Change decomposition and integration analysis in kaptaind's push gate | Every push. STD patch-series updates MUST be their own commits so they can be reviewed. |
-| **uni** | Graded multi-tool analysis snapshot | `uni --fail-under 80 .` before any phase is declared complete. The report goes in `evidence/4R-<PHASE>-uni.json`. |
+| **uni** | Graded multi-tool analysis snapshot | `scripts/uni.sh` (that is, `uni --skip edwardian --fail-under 80 .`, scoped by ADR-4R-012) before any phase is declared complete. The report goes in `evidence/4R-<PHASE>-uni.json`. |
 | **deliver** | Deterministic phase acceptance | `deliver/phase-PN.deliver.toml` lists the required files, regexes, command gates (`cargo test`, `clippy -D warnings`, `fourrust-evidence validate`) and git cleanliness. A phase is complete only when its spec passes. |
 | **poka** | Manages `AGENTS.md` and policy files | `poka apply` after policy changes. Local overrides go in `poka.toml`. |
 | **Lwoodz** | Licence state | Owns `LICENSE*`, `lwoodz.toml` and third-party notices. It MUST review every linked external component (OpenOrbis CRT and stubs, `libc` fork, PkgTool) before P0 closes and again before any release (§18.2). |
@@ -948,6 +950,8 @@ confirms each phase transition.
 
 - Edition 2021. Moving to 2024 happens in one ADR across both
   workspaces.
+- **Host platform: x86-64 Linux only** (ADR-4R-012). Host tools fail to
+  build anywhere else, and `cargo 4rust doctor` reports the host.
 - Host workspace: stable Rust (MSRV recorded in `Cargo.toml`). Console
   workspace: the pinned nightly (§6.5).
 - `cargo fmt --check`, `cargo clippy --all-targets -- -D warnings`,

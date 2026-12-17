@@ -2,19 +2,26 @@
   "schema": "4rust.evidence/1",
   "id": "4R-P0-uni",
   "phase": "P0",
-  "claim": "uni --fail-under 80 snapshot for the P0 working tree",
+  "claim": "uni gate (scripts/uni.sh: uni --skip edwardian --fail-under 80 .) passes for the P0 tree",
   "lane": "HOST",
   "subject": {
-    "git_rev": "base cce042d + P0 working tree (pre-commit)"
+    "git_rev": "base 997de4d + ADR-4R-012 working tree (pre-commit)"
   },
-  "procedure": "uni --fail-under 80 .  (uni --json . for the breakdown)",
-  "result": "fail",
+  "procedure": "scripts/uni.sh --out <report.json>",
+  "result": "pass",
   "measurements": {
-    "overall": 73.0,
-    "grade": "C",
-    "graded_tools": 8,
-    "unweighted_mean_of_graded": 91.0,
-    "cap_reason": "edwardian (Windows release readiness) status=fail: bash/python scripts with unix shebangs, POSIX paths and a 0o644 mode literal in console code. The directive does not commit to Windows hosts; scoping that is an operator decision.",
+    "overall": 94.6,
+    "grade": "A",
+    "graded_tools": 7,
+    "scope": "edwardian skipped by ADR-4R-012 (x86-64 Linux host only)",
+    "history": "unscoped snapshot earlier on 2026-12-17: 73.0 (C), capped by edwardian fail; graded-tool mean 91.0",
+    "open_findings": [
+      "isopod: 3/14 ISO 27001 controls assessed (21.4% coverage, ungraded below 80%); FAIL configuration management, logging, security testing in development and acceptance",
+      "amber 77.5: proposes replacing clap; marks anyhow/serde/serde_json/sha2 as security-block (keep)",
+      "ferret 87: 13 minor review notes (large new-file hunks, human-output println)",
+      "traci: TRC001 failure paths not recognised as structured diagnostics (debugln/stderr)",
+      "bart: not installed, not run"
+    ],
     "tools": {
       "amber": {
         "score": 77.5,
@@ -37,8 +44,8 @@
         "status": "ok"
       },
       "edwardian": {
-        "score": 66.0,
-        "status": "fail"
+        "score": null,
+        "status": "skipped"
       },
       "ferret": {
         "score": 87.0,
@@ -50,7 +57,7 @@
       },
       "isopod": {
         "score": null,
-        "status": "warn"
+        "status": "fail"
       },
       "jeenome": {
         "score": null,

@@ -74,3 +74,10 @@ name = "doctor (locked)"
 cmd = ["target/debug/cargo-4rust", "4rust", "doctor", "--locked"]
 expect_exit = 0
 timeout_secs = 120
+
+# uni gate, scoped by ADR-4R-012 (Linux host only: edwardian skipped).
+[[command]]
+name = "uni gate"
+cmd = ["scripts/uni.sh"]
+expect_exit = 0
+timeout_secs = 1200
