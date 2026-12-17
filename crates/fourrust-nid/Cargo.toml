@@ -1,0 +1,14 @@
+[package]
+name = "fourrust-nid"
+description = "PS4 NID (name identifier) computation for 4rust import resolution"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+sha1 = "0.10"
+
+[lints]
+workspace = true

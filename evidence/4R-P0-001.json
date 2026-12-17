@@ -1,0 +1,28 @@
+{
+  "schema": "4rust.evidence/1",
+  "id": "4R-P0-001",
+  "phase": "P0",
+  "claim": "4rust toolchain is complete and recorded: nightly rustc + rust-src, rust-lld, clang, OpenOrbis v0.5.4 tools (archive hash verified), target spec and linker script",
+  "lane": "HOST",
+  "subject": {
+    "git_rev": "base cce042d + P0 working tree (pre-commit)",
+    "toolchain_lock": "sha256:1f3ce4cea06a89d2bc4acfff216597a30fc996f6fd2a1b941ab4de5e5e0bd97b"
+  },
+  "environment": {
+    "console_model": null,
+    "firmware": null,
+    "emulator": null,
+    "host": "x86_64 Linux 6.18.7, rustc 1.100.0-nightly (feaadeeac), clang 18.1.3, OpenOrbis v0.5.4"
+  },
+  "procedure": "cargo 4rust doctor  (then: cargo 4rust doctor --locked)",
+  "result": "pass",
+  "measurements": {
+    "checks": 11,
+    "failed": 0
+  },
+  "artifacts": [
+    "sha256:1f3ce4cea06a89d2bc4acfff216597a30fc996f6fd2a1b941ab4de5e5e0bd97b toolchain.lock"
+  ],
+  "recorded_at": "2026-12-17",
+  "recorded_by": "agent:claude-opus-5.5"
+}

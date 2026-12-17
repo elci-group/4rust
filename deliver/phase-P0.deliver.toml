@@ -1,0 +1,76 @@
+# Phase P0 (toolchain feasibility) acceptance: directive §20.
+# Run: deliver --spec deliver/phase-P0.deliver.toml --base . --allow-commands
+# P0 is complete only when every check passes, including the DEVICE record.
+
+[[file]]
+path = "docs/DIRECTIVE.md"
+required = true
+require_regex = ["ELCI-4RUST-001"]
+
+[[directory]]
+path = "docs/evaluations"
+required = true
+min_files = 7
+
+[[file]]
+path = "docs/adr/ADR-4R-001-target-triple.md"
+required = true
+require_regex = ["Status:\\*\\* Accepted"]
+
+[[file]]
+path = "docs/adr/ADR-4R-002-fself.md"
+required = true
+require_regex = ["Status:\\*\\* Accepted"]
+
+[[file]]
+path = "docs/adr/ADR-4R-007-licence.md"
+required = true
+require_regex = ["linked-component review"]
+
+[[file]]
+path = "LEGAL.md"
+required = true
+require_regex = ["not affiliated with"]
+
+[[file]]
+path = "toolchain.lock"
+required = true
+require_json_keys = ["schema", "tools.rustc", "tools.create-fself"]
+
+[[file]]
+path = "targets/x86_64-sony-ps4.json"
+required = true
+require_json_keys = ["llvm-target", "cpu", "os", "relro-level"]
+
+[[file]]
+path = "evidence/4R-P0-001.json"
+required = true
+require_regex = ["\"result\": \"pass\""]
+
+[[file]]
+path = "evidence/4R-P0-002.json"
+required = true
+require_regex = ["\"result\": \"pass\""]
+
+[[file]]
+path = "evidence/4R-P0-003.json"
+required = true
+require_regex = ["\"result\": \"pass\""]
+
+# The DEVICE run is what accepts P0 (directive §14.1).
+[[file]]
+path = "evidence/4R-P0-004.json"
+required = true
+require_regex = ["\"lane\": \"DEVICE\"", "\"result\": \"pass\""]
+
+[[command]]
+name = "check gate"
+cmd = ["scripts/check.sh"]
+expect_exit = 0
+timeout_secs = 1200
+
+[[command]]
+name = "doctor (locked)"
+cmd = ["target/debug/cargo-4rust", "4rust", "doctor", "--locked"]
+expect_exit = 0
+timeout_secs = 120

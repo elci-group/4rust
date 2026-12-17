@@ -1,0 +1,55 @@
+{
+  "schema": "4rust.evidence/1",
+  "id": "4R-P0-003",
+  "phase": "P0",
+  "claim": "A #![no_std] #![no_main] Rust probe builds for x86_64-sony-ps4 with 4rust's own CRT, stubs and linker script, converts to OELF/fSELF, has the same OELF segment structure as OpenOrbis's C hello_world reference, and rebuilds byte-identically",
+  "lane": "HOST",
+  "subject": {
+    "git_rev": "base cce042d + P0 working tree (pre-commit)",
+    "toolchain_lock": "sha256:1f3ce4cea06a89d2bc4acfff216597a30fc996f6fd2a1b941ab4de5e5e0bd97b"
+  },
+  "environment": {
+    "console_model": null,
+    "firmware": null,
+    "emulator": null,
+    "host": "x86_64 Linux 6.18.7, rustc 1.100.0-nightly (feaadeeac), clang 18.1.3, OpenOrbis v0.5.4"
+  },
+  "procedure": "cd console && cargo 4rust build -p hello --release (twice); readelf -lW on hello.oelf vs the OpenOrbis hello_world reference built with their link.x/crt1.o in a scratch directory",
+  "result": "pass",
+  "measurements": {
+    "imports": 7,
+    "linked_third_party_objects": 0,
+    "oelf_segments": [
+      "LOAD R E",
+      "SCE_RELRO",
+      "LOAD RW",
+      "SCE_PROC_PARAM",
+      "DYNAMIC",
+      "INTERP /libexec/ld-elf.so.1",
+      "SCE_DYNLIBDATA"
+    ],
+    "reference_oelf_segments": [
+      "LOAD R E",
+      "SCE_RELRO",
+      "LOAD RW",
+      "SCE_PROC_PARAM",
+      "DYNAMIC",
+      "INTERP /libexec/ld-elf.so.1",
+      "TLS",
+      "GNU_EH_FRAME",
+      "SCE_DYNLIBDATA"
+    ],
+    "known_difference": "process-param libc/mem/fs entries are null in 4rust (reference points them at libc/kernel param blocks); loader acceptance is a 4R-P0-004 question",
+    "reproducible_rebuild": "true on the same host and checkout path; path independence is not yet tested (\u00a717.4 remap-path-prefix is P4)",
+    "findings": [
+      "create-fself v0.5.4 crashes without PT_GNU_RELRO (fixed: relro-level partial)",
+      "process param must be writable data at the start of the RW segment"
+    ]
+  },
+  "artifacts": [
+    "sha256:fce3ee625ab6973f7618d1b75c44c2b0b2ba14ddd9ccbb0d5deb8e1f8087947e hello (ELF)",
+    "sha256:612bf20cd97355b46391cc364173c06f7f04800d15783d85679ac31d5d30ccd1 eboot.bin"
+  ],
+  "recorded_at": "2026-12-17",
+  "recorded_by": "agent:claude-opus-5.5"
+}

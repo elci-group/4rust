@@ -1,0 +1,29 @@
+{
+  "llvm-target": "x86_64-scei-ps4",
+  "metadata": {
+    "description": "PS4 user space (4rust ELCI-4RUST-001). Provisional: ADR-4R-001.",
+    "host_tools": false,
+    "std": false,
+    "tier": 3
+  },
+  "arch": "x86_64",
+  "target-pointer-width": 64,
+  "data-layout": "e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128",
+  "cpu": "btver2",
+  "os": "ps4",
+  "vendor": "sony",
+  "executables": true,
+  "linker-flavor": "gnu-lld",
+  "linker": "rust-lld",
+  "position-independent-executables": true,
+  "relocation-model": "pic",
+  "dynamic-linking": false,
+  "has-thread-local": false,
+  "crt-objects-fallback": "false",
+  "panic-strategy": "abort",
+  "disable-redzone": true,
+  "max-atomic-width": 64,
+  "stack-probes": { "kind": "inline" },
+  "relro-level": "partial",
+  "default-dwarf-version": 4
+}

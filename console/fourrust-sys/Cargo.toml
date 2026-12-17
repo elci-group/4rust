@@ -1,0 +1,7 @@
+[package]
+name = "fourrust-sys"
+description = "L0: raw PS4 system-library declarations for 4rust"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true

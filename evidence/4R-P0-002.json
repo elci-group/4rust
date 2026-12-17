@@ -1,0 +1,30 @@
+{
+  "schema": "4rust.evidence/1",
+  "id": "4R-P0-002",
+  "phase": "P0",
+  "claim": "fourrust-nid computes PS4 NIDs correctly: 6/6 OELF-spec known answers, and 7/7 imports agree with create-fself v0.5.4's output (black-box oracle)",
+  "lane": "HOST",
+  "subject": {
+    "git_rev": "base cce042d + P0 working tree (pre-commit)",
+    "toolchain_lock": "sha256:1f3ce4cea06a89d2bc4acfff216597a30fc996f6fd2a1b941ab4de5e5e0bd97b"
+  },
+  "environment": {
+    "console_model": null,
+    "firmware": null,
+    "emulator": null,
+    "host": "x86_64 Linux 6.18.7, rustc 1.100.0-nightly (feaadeeac), clang 18.1.3, OpenOrbis v0.5.4"
+  },
+  "procedure": "cargo test -p fourrust-nid; cargo 4rust build -p hello --release (cross-check step)",
+  "result": "pass",
+  "measurements": {
+    "spec_vectors": 6,
+    "spec_vector_excluded": "P330P3dFF68 (label 'sce_needLibc' in the spec does not hash to it; spec labelling error)",
+    "converter_cross_check": 7,
+    "mismatches": 0
+  },
+  "artifacts": [
+    "sha256:203e827b9fb1e1042a1a38abc148432aced7ac39f8702afe7bd2063fd901c632 link-manifest.json"
+  ],
+  "recorded_at": "2026-12-17",
+  "recorded_by": "agent:claude-opus-5.5"
+}

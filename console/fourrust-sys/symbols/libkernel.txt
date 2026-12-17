@@ -1,0 +1,10 @@
+# Symbols 4rust imports from libkernel. One name per line.
+# `cargo 4rust build` turns this list into a link-only stub library; the
+# console resolves each name by NID at load time.
+_exit
+sceKernelClose
+sceKernelDebugOutText
+sceKernelMkdir
+sceKernelOpen
+sceKernelUsleep
+sceKernelWrite

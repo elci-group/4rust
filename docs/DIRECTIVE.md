@@ -5,8 +5,8 @@
 | Field | Value |
 |---|---|
 | Directive | **ELCI-4RUST-001** |
-| Revision | 1.0 (2026-12-17) |
-| Status | Technical Directive (normative). Nothing in it has been built yet. |
+| Revision | 1.1 (2026-12-17) |
+| Status | Technical Directive (normative). P0 is in progress: see `evidence/` and `deliver/phase-P0.deliver.toml`. |
 | Organisation | elci-group |
 | Implementation language | Rust (toolchain and host tools), with Rust running on the console |
 | Primary tier | T1: native user-space execution under the PS4 operating system |
@@ -14,6 +14,13 @@
 | Core principle | Recompile existing Rust for the console without modifying it. Keep platform differences in the platform layers. Claim only what has been measured. |
 
 > **Write once in Rust. Compile for PlayStation. Execute natively.**
+
+### Revision history
+
+| Rev | Date | Change |
+|---|---|---|
+| 1.0 | 2026-12-17 | First issue. |
+| 1.1 | 2026-12-17 | P0 findings. **§12.1–12.2 amended by ADR-4R-004:** 4rust never contains PKG keys, and the final PKG step calls a packager the operator provides (building a fake PKG needs Sony debug key material). The pure-Rust PKG backend preference is withdrawn; SFO and GP4 writers stay in scope. **§6.1:** the target-spec sketch is superseded by ADR-4R-001 and `targets/x86_64-sony-ps4.json` (`relro-level = "partial"` is required by `create-fself`; `os` stays `"ps4"` until ADR-4R-003, which now weighs OrbisFox's `os = "freebsd"` route). **§4.3:** the evaluations are in `docs/evaluations/`. They add the ps4-homebrew-dev SDK and OrbisFox (Rust `std` on PS4) as prior art. |
 
 ---
 
@@ -763,17 +770,20 @@ Rules:
 - Records a package manifest containing the PKG hash, eboot hash, link
   manifest hash, toolchain.lock hash and git revision. Shallowgrave
   ingests this manifest (§16).
-- The PKG builder backend (the OpenOrbis tool, or a clean-room Rust
-  implementation) is decided in ADR-4R-004. A pure-Rust backend is
-  preferred if Lwoodz review or toolchain friction (for example, a .NET
-  runtime dependency) makes the external tool a liability.
+- **ADR-4R-004 (Rev 1.1):** building a homebrew PKG needs Sony debug key
+  material, so 4rust never contains a PKG writer. Pack produces the
+  key-free inputs (`param.sfo`, the GP4 project, icon and staged files) and
+  calls a packager the operator provides, set with `[pack] packager`.
+  Pack records the packager's identity and hash in the package manifest.
 
 ### 12.2 What Pack does not do
 
 Pack produces **homebrew** packages that run only on consoles prepared
 by their operator. It MUST NOT produce, accept or transform retail
 packages, and it MUST NOT handle any signing or encryption keys that
-belong to Sony.
+belong to Sony. That includes the debug keys homebrew packagers embed:
+they stay inside the operator's packager, never in 4rust's code,
+repository or CI. `scripts/legal-scan.py` checks this (ADR-4R-004).
 
 ### 12.3 Deploy
 

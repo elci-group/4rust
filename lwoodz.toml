@@ -1,0 +1,52 @@
+# Lwoodz licence governance for 4rust (directive §16, §18.2; ADR-4R-007).
+[project]
+license = "MIT OR Apache-2.0"
+copyright_holder = "4rust contributors"
+copyright_year = 2026
+project_name = "4rust"
+project_url = "https://github.com/elci-group/4rust"
+
+[operation]
+mode = "observe"
+
+[watch]
+path = "."
+recursive = true
+ignore_file = ".lwoodignore"
+
+[generate]
+license_file = "LICENSE"
+notice_file = "NOTICE"
+copyright_file = "COPYRIGHT"
+attribution_file = "THIRD_PARTY_NOTICES"
+overwrite = true
+
+[headers]
+enabled = false
+insert_spdx = false
+exclude = ["target/**", "console/target/**", ".deps/**", ".git/**", ".lwoodz/**"]
+
+[compatibility]
+enforce = true
+policy = "permissive"
+
+[daemon]
+startup_guard = false
+shutdown_grace_secs = 10
+
+# No external inference: licensing decisions are recorded in docs/legal/.
+[inference]
+enabled = false
+provider = "groq"
+model = "auto"
+groq_model = "llama-3.3-70b-versatile"
+
+[spdx]
+produce_manifest = true
+manifest_path = ".lwoodz/manifest.json"
+include_transitive = false
+
+[audit]
+enabled = true
+log_path = ".lwoodz/audit.jsonl"
+fail_on_incompatible = true

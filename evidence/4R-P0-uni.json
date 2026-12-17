@@ -1,0 +1,92 @@
+{
+  "schema": "4rust.evidence/1",
+  "id": "4R-P0-uni",
+  "phase": "P0",
+  "claim": "uni --fail-under 80 snapshot for the P0 working tree",
+  "lane": "HOST",
+  "subject": {
+    "git_rev": "base cce042d + P0 working tree (pre-commit)"
+  },
+  "procedure": "uni --fail-under 80 .  (uni --json . for the breakdown)",
+  "result": "fail",
+  "measurements": {
+    "overall": 73.0,
+    "grade": "C",
+    "graded_tools": 8,
+    "unweighted_mean_of_graded": 91.0,
+    "cap_reason": "edwardian (Windows release readiness) status=fail: bash/python scripts with unix shebangs, POSIX paths and a 0o644 mode literal in console code. The directive does not commit to Windows hosts; scoping that is an operator decision.",
+    "tools": {
+      "amber": {
+        "score": 77.5,
+        "status": "warn"
+      },
+      "ami": {
+        "score": null,
+        "status": "skipped"
+      },
+      "bart": {
+        "score": null,
+        "status": "unavailable"
+      },
+      "catskin": {
+        "score": null,
+        "status": "ok"
+      },
+      "chakra": {
+        "score": 100.0,
+        "status": "ok"
+      },
+      "edwardian": {
+        "score": 66.0,
+        "status": "fail"
+      },
+      "ferret": {
+        "score": 87.0,
+        "status": "warn"
+      },
+      "fract": {
+        "score": 97.64705882352942,
+        "status": "warn"
+      },
+      "isopod": {
+        "score": null,
+        "status": "warn"
+      },
+      "jeenome": {
+        "score": null,
+        "status": "skipped"
+      },
+      "lwoodz": {
+        "score": 100.0,
+        "status": "ok"
+      },
+      "scrawny": {
+        "score": null,
+        "status": "warn"
+      },
+      "tempcheq": {
+        "score": null,
+        "status": "not_applicable"
+      },
+      "traci": {
+        "score": null,
+        "status": "warn"
+      },
+      "vamos": {
+        "score": null,
+        "status": "skipped"
+      },
+      "viva-palestina": {
+        "score": 100.0,
+        "status": "ok"
+      },
+      "wilder": {
+        "score": 100.0,
+        "status": "ok"
+      }
+    }
+  },
+  "artifacts": [],
+  "recorded_at": "2026-12-17",
+  "recorded_by": "agent:claude-opus-5.5"
+}

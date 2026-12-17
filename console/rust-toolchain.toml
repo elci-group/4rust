@@ -1,0 +1,5 @@
+# build-std needs nightly. The exact rustc commit is verified by
+# `cargo 4rust doctor` against toolchain.lock (directive §6.5).
+[toolchain]
+channel = "nightly"
+components = ["rust-src"]

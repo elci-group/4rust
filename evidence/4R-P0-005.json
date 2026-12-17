@@ -1,0 +1,27 @@
+{
+  "schema": "4rust.evidence/1",
+  "id": "4R-P0-005",
+  "phase": "P0",
+  "claim": "The P0 probe packages into an installable homebrew PKG with the pinned toolchain on this host",
+  "lane": "HOST",
+  "subject": {
+    "git_rev": "base cce042d + P0 working tree (pre-commit)",
+    "toolchain_lock": "sha256:1f3ce4cea06a89d2bc4acfff216597a30fc996f6fd2a1b941ab4de5e5e0bd97b"
+  },
+  "environment": {
+    "console_model": null,
+    "firmware": null,
+    "emulator": null,
+    "host": "x86_64 Linux 6.18.7, rustc 1.100.0-nightly (feaadeeac), clang 18.1.3, OpenOrbis v0.5.4"
+  },
+  "procedure": "scripts/p0-package.sh",
+  "result": "fail",
+  "measurements": {
+    "sfo": "written (10 entries)",
+    "pkg": "not produced: OpenOrbis v0.5.4 PkgTool.Core aborts on OpenSSL-3-only hosts ('No usable version of libssl was found'; CLR_OPENSSL_VERSION_OVERRIDE=3 gives 'Cannot get required symbol ERR_put_error')",
+    "alternative": "ps4-homebrew-dev orbis-mkpkg: agent execution refused by policy; operator approval needed (ADR-4R-004)"
+  },
+  "artifacts": [],
+  "recorded_at": "2026-12-17",
+  "recorded_by": "agent:claude-opus-5.5"
+}

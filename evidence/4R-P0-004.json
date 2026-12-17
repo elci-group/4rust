@@ -1,0 +1,22 @@
+{
+  "schema": "4rust.evidence/1",
+  "id": "4R-P0-004",
+  "phase": "P0",
+  "claim": "The P0 probe runs on a PS4: klog shows '4rust: hello from Rust on PS4', /data/4rust/p0-hello.txt matches docs/p0/expected-p0-hello.txt (all lines but argc), and the process exits cleanly",
+  "lane": "DEVICE",
+  "subject": {
+    "git_rev": "base cce042d + P0 working tree (pre-commit)",
+    "toolchain_lock": "sha256:1f3ce4cea06a89d2bc4acfff216597a30fc996f6fd2a1b941ab4de5e5e0bd97b"
+  },
+  "environment": {
+    "console_model": null,
+    "firmware": null,
+    "emulator": null
+  },
+  "procedure": "Install the P0 PKG on a homebrew-enabled base/slim console and on a Pro console you own; launch '4rust P0 Hello'; capture klog; fetch /data/4rust/p0-hello.txt; record model + firmware below; fill in result and measurements; expected klog lines: '4rust: hello from Rust on PS4', '4rust: wrote /data/4rust/p0-hello.txt', '4rust: exiting with status 0 in 2 s' (a failure prints '4rust: file write failed at <stage>: <code>')",
+  "result": "pending",
+  "measurements": {},
+  "artifacts": [],
+  "recorded_at": "2026-12-17",
+  "recorded_by": null
+}

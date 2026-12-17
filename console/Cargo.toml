@@ -1,0 +1,19 @@
+# Console workspace: built only for targets/x86_64-sony-ps4.json with
+# -Zbuild-std (directive §5.4). Use `cargo 4rust build`, not plain cargo.
+[workspace]
+resolver = "2"
+members = ["fourrust-sys", "fourrust-rt", "hello"]
+
+[workspace.package]
+version = "0.0.1"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/elci-group/4rust"
+
+[profile.dev]
+panic = "abort"
+
+[profile.release]
+panic = "abort"
+opt-level = 2
+debug = 1

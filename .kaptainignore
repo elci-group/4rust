@@ -10,3 +10,5 @@ target
 .traci/
 *.log
 .env
+.deps/
+console/target/
